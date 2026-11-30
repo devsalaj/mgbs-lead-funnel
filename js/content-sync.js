@@ -12,6 +12,8 @@
  */
 
 (function () {
+  const CACHE_VERSION = 'v9.2';
+  const CACHE_VERSION_KEY = 'mgbs_website_cache_version';
   const CONTENT_CACHE_KEY = 'mgbs_website_content_cache';
   const SETTINGS_CACHE_KEY = 'mgbs_website_settings_cache';
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbz7LoJa8i_6quvvuMvnjRXn2cHOYFQKNgzPRuCSuPCT8Sj7TGshYGc29qXu7ayFbeVX3g/exec";
@@ -98,10 +100,19 @@
   }
 
   /**
-   * Initialize instant cache restoration
+   * Initialize instant cache restoration (with automatic cache version invalidation)
    */
   function initCachedContent() {
     try {
+      const storedVersion = localStorage.getItem(CACHE_VERSION_KEY);
+      if (storedVersion !== CACHE_VERSION) {
+        // Stale or legacy cache detected: purge immediately to prevent showing outdated copy
+        localStorage.removeItem(CONTENT_CACHE_KEY);
+        localStorage.removeItem(SETTINGS_CACHE_KEY);
+        localStorage.setItem(CACHE_VERSION_KEY, CACHE_VERSION);
+        return;
+      }
+
       const cached = localStorage.getItem(CONTENT_CACHE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached);
@@ -136,6 +147,7 @@
           applyContent(data.content);
           try {
             localStorage.setItem(CONTENT_CACHE_KEY, JSON.stringify(data));
+            localStorage.setItem(CACHE_VERSION_KEY, CACHE_VERSION);
           } catch (storageErr) {
             console.warn('[ContentSync] Cache write warning:', storageErr);
           }
