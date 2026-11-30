@@ -57,6 +57,13 @@
   function applyContent(content) {
     if (!content || typeof content !== 'object') return;
 
+    // Harmonize credentials: treat about_cred_* as authoritative for both Hero Card & About section
+    for (let i = 1; i <= 4; i++) {
+      if (content[`about_cred_${i}`]) {
+        content[`hero_pill_${i}`] = content[`about_cred_${i}`];
+      }
+    }
+
     const elements = document.querySelectorAll('[data-content-key]');
     elements.forEach(el => {
       const key = el.getAttribute('data-content-key');
