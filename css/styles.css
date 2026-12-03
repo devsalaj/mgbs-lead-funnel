@@ -1851,12 +1851,26 @@ div[id="authority"] {
 
 .footer-badges {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
 }
 
 .footer-badges span {
   color: #cbd5e1;
   font-weight: 600;
+}
+
+.footer-dev-link {
+  color: var(--mgbs-gold);
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.footer-dev-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
 }
 
 /* --- Success Confirmation Modal --- */

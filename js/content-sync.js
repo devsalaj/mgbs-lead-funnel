@@ -12,7 +12,7 @@
  */
 
 (function () {
-  const CACHE_VERSION = 'v9.3';
+  const CACHE_VERSION = 'v9.4';
   const CACHE_VERSION_KEY = 'mgbs_website_cache_version';
   const CONTENT_CACHE_KEY = 'mgbs_website_content_cache';
   const SETTINGS_CACHE_KEY = 'mgbs_website_settings_cache';
